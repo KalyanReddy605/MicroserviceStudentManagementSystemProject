@@ -1,0 +1,48 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: api-gateway-service
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      routes:
+        # Student Service
+        - id: student-service
+          uri: lb://student-service
+          predicates:
+            - Path=/api/students/**
+
+        # Professor Service
+        - id: professor-service
+          uri: lb://professor-service
+          predicates:
+            - Path=/api/professors/**
+
+        # Subject Service
+        - id: subject-service
+          uri: lb://subject-service
+          predicates:
+            - Path=/api/subjects/**
+
+        # AdmissionRecord Service
+        - id: admission-record-service
+          uri: lb://admission-record-service
+          predicates:
+            - Path=/api/admissionRecords/**
+
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
